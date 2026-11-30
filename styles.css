@@ -1,52 +1,104 @@
+/* ==========================================================
+   PRICING PLANS — Styles
+   ----------------------------------------------------------
+   Contents
+   1. Reset
+   2. Page
+   3. Cards layout
+   4. Card
+   5. Title & price
+   6. Feature list
+   7. Buttons
+   8. Page label
+
+   Color palette
+   #f7f7f4  Page background (warm off-white)
+   #f2f1ed  Card background
+   #26251e  Main text (near black)
+   rgba(38, 37, 30, 0.5)  Muted text (main text at 50%)
+   #e6e5e0  Secondary button
+   #111     Primary button
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. RESET
+   Removes browser default spacing so we start from zero.
+   border-box: width includes padding and border (like Figma).
+   ---------------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+
+/* ----------------------------------------------------------
+   2. PAGE
+   Sets the font and centers the content on the screen.
+   ---------------------------------------------------------- */
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* Inter, with system fonts as backup */
     background-color: #f7f7f4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+    display: flex;              /* Center children...          */
+    justify-content: center;    /* ...horizontally             */
+    align-items: center;        /* ...and vertically           */
+    min-height: 100vh;          /* At least full screen height */
     padding: 20px;
 }
 
+
+/* ----------------------------------------------------------
+   3. CARDS LAYOUT
+   Row of cards — like a horizontal auto layout in Figma.
+   ---------------------------------------------------------- */
 .cards-container {
     display: flex;
-    flex-direction: row;
-    gap: 24px;
-    flex-wrap: nowrap;
+    flex-direction: row;        /* Cards side by side       */
+    gap: 24px;                  /* Space between cards      */
+    flex-wrap: nowrap;          /* Never wrap to a new line */
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-start;    /* Align cards to the top   */
 }
 
+
+/* ----------------------------------------------------------
+   4. CARD
+   A single plan. Vertical stack: content on top,
+   button pushed to the bottom.
+   ---------------------------------------------------------- */
 .card {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;     /* Vertical auto layout        */
     min-height: 380px;
     background-color: #f2f1ed;
     border-radius: 4px;
     padding: 16px;
-    width: 320px;
-    flex-shrink: 0;
+    width: 320px;               /* Fixed width                 */
+    flex-shrink: 0;             /* Don't squeeze on small screens */
 }
 
+/* Top section: groups title, price and features */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+
+/* ----------------------------------------------------------
+   5. TITLE & PRICE
+   ---------------------------------------------------------- */
+
+/* Plan name, e.g. "Hobby" */
 .card-title {
     font-size: 22px;
     line-height: 28px;
-    font-weight: 400;
+    font-weight: 400;           /* Regular */
     color: #26251e;
     margin-bottom: 8px;
 }
 
+/* Price row: lines up amount and period on the text baseline */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -54,95 +106,126 @@ body {
     align-items: baseline;
 }
 
+/* Price amount, e.g. "$20" or "Free" */
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Billing period, e.g. "/mo." — smaller than the amount */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+
+/* ----------------------------------------------------------
+   6. FEATURE LIST
+   ---------------------------------------------------------- */
+
+/* Wrapper: keeps 32px clear above the button */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* Intro line, e.g. "Includes:" */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
-    margin: 16px 0px;
+    margin: 16px 0px;           /* 16px top & bottom */
 }
 
+/* List: removes default bullets and indent */
 .features-list {
     list-style: none;
     padding: 0;
 }
 
+/* Each feature row: checkmark + text, centered vertically */
 .features-list li {
     display: flex;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 8px;         /* Space between rows */
     font-size: 16px;
     color: #26251e;
 }
 
+/* ✓ icon before each feature */
 .checkmark {
     color: #26251e;
     font-size: 14px;
-    margin-right: 10px;
+    margin-right: 10px;         /* Gap between icon and text */
     font-weight: 400;
 }
 
+
+/* ----------------------------------------------------------
+   7. BUTTONS
+   Base style = secondary (light). Add .primary for dark.
+   ---------------------------------------------------------- */
+
+/* Base / secondary button */
 .download-button {
-    margin-top: auto;
-    width: fit-content;
+    margin-top: auto;           /* Pushes button to the card bottom */
+    width: fit-content;         /* Hug contents                     */
     background-color: #e6e5e0;
     border: none;
-    border-radius: 999px;
-    padding: 14px 24px;
+    border-radius: 999px;       /* Fully rounded "pill" shape       */
+    padding: 14px 24px;         /* Vertical | horizontal            */
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 500;           /* Medium */
     color: #333;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    cursor: pointer;            /* Hand cursor on hover             */
+    transition: background-color 0.2s ease; /* Smooth color change  */
 }
 
+/* Hover state: mouse over */
 .download-button:hover {
     background-color: #D8D6CE;
 }
 
+/* Active state: while pressed */
 .download-button:active {
     background-color: #D8D6CE;
 }
 
+/* Primary variant: dark, high-emphasis button */
 .download-button.primary {
     background-color: #111;
     color: #fff;
 }
 
+/* Primary hover state */
 .download-button.primary:hover {
     background-color: #333;
 }
 
+/* Primary active state */
 .download-button.primary:active {
     background-color: #333;
 }
 
+
+/* ----------------------------------------------------------
+   8. PAGE LABEL
+   Small white badge fixed at the top center of the screen.
+   Stays in place when scrolling.
+   ---------------------------------------------------------- */
 .page-label {
-    position: fixed;
+    position: fixed;            /* Pinned to the screen           */
     top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 50%;                  /* Move to the middle...          */
+    transform: translateX(-50%); /* ...then shift back half its width to center */
     font-size: 14px;
     color: #666;
     background: #fff;
     padding: 8px 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* Soft drop shadow */
 }
 
+/* Bold part of the label: slightly darker */
 .page-label strong {
     color: #333;
 }

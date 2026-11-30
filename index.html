@@ -1,25 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     PRICING PLANS — HTML version
+     A static page with three pricing cards: Hobby, Pro and Enterprise.
+     All visual styling lives in styles.css.
+     ========================================================== -->
+
 <head>
+    <!-- Text encoding: supports symbols like ✓ and — -->
     <meta charset="UTF-8">
+
+    <!-- Makes the page scale correctly on phones and tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Text shown in the browser tab -->
     <title>Pricing Plans — HTML version</title>
+
+    <!-- FONTS: Inter, loaded from Google Fonts -->
+    <!-- Preconnect links open an early connection so the font loads faster -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- The font itself: weights 400 (regular) to 700 (bold) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLES: our own stylesheet (colors, spacing, layout) -->
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+    <!-- PAGE LABEL: small badge pinned to the top center of the screen -->
     <p class="page-label"><strong>HTML version</strong> — static markup</p>
+
+    <!-- CARDS CONTAINER: lays the cards side by side in a row -->
     <div class="cards-container">
+
+        <!-- ======================================
+             CARD 1 — HOBBY (free plan)
+             ====================================== -->
         <div class="card">
+
+            <!-- Card top: title, price and feature list -->
             <div class="card-top">
+                <!-- Plan name -->
                 <h3 class="card-title">Hobby</h3>
+
+                <!-- Price -->
                 <p class="card-price">
                     <span class="card-price-amount">Free</span>
                 </p>
+
+                <!-- Features -->
                 <div class="card-content">
+                    <!-- Intro line above the list -->
                     <p class="includes-text">Includes:</p>
+
+                    <!-- Feature list: each item = checkmark + text -->
                     <ul class="features-list">
                         <li>
                             <span class="checkmark">✓</span>
@@ -36,17 +72,33 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- Button: "secondary" = light grey style -->
             <button class="download-button secondary">Download</button>
         </div>
+
+        <!-- ======================================
+             CARD 2 — PRO (paid plan)
+             ====================================== -->
         <div class="card">
+
+            <!-- Card top: title, price and feature list -->
             <div class="card-top">
+                <!-- Plan name -->
                 <h3 class="card-title">Pro</h3>
+
+                <!-- Price: amount + billing period -->
                 <p class="card-price">
                     <span class="card-price-amount">$20</span>
                     <span class="card-price-period">/mo.</span>
                 </p>
+
+                <!-- Features -->
                 <div class="card-content">
+                    <!-- Intro line above the list -->
                     <p class="includes-text">Everything in Hobby, plus:</p>
+
+                    <!-- Feature list: each item = checkmark + text -->
                     <ul class="features-list">
                         <li>
                             <span class="checkmark">✓</span>
@@ -67,8 +119,56 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- Button: "primary" = dark, high-emphasis style -->
             <button class="download-button primary">Get Pro</button>
         </div>
+
+        <!-- ======================================
+             CARD 3 — ENTERPRISE (custom plan)
+             New card: copy of the structure above,
+             same class names = same styling.
+             ====================================== -->
+        <div class="card">
+
+            <!-- Card top: title, price and feature list -->
+            <div class="card-top">
+                <!-- Plan name -->
+                <h3 class="card-title">Enterprise</h3>
+
+                <!-- Price: custom quote, so no billing period -->
+                <p class="card-price">
+                    <span class="card-price-amount">Custom</span>
+                </p>
+
+                <!-- Features -->
+                <div class="card-content">
+                    <!-- Intro line above the list -->
+                    <p class="includes-text">Everything in Pro, plus:</p>
+
+                    <!-- Feature list: each item = checkmark + text -->
+                    <ul class="features-list">
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Team billing & usage controls
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            SSO & admin dashboard
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Priority support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Button: "primary" = dark, high-emphasis style -->
+            <button class="download-button primary">Contact Sales</button>
+        </div>
+
     </div>
+    <!-- /CARDS CONTAINER -->
 </body>
 </html>
